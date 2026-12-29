@@ -12,7 +12,6 @@ function renderTrip(index){const trip=activeJournal.trips[index];[...tabs.childr
 function openJournal(key){activeJournal=journals[key];document.getElementById("journalEyebrow").textContent=activeJournal.country+" / TRAVEL JOURNAL";document.getElementById("journalTitle").textContent=activeJournal.title;document.getElementById("journalDescription").textContent=activeJournal.description;document.getElementById("journalFooterCountry").textContent=activeJournal.country+" · THE TRAVEL ARCHIVE";tabs.innerHTML="";activeJournal.trips.forEach((trip,i)=>{const b=document.createElement("button");b.textContent=trip.name;b.addEventListener("click",()=>renderTrip(i));tabs.appendChild(b)});renderTrip(0);overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
 function closeJournal(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow=""}
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openJournal(b.dataset.open)));document.getElementById("closeJournal").addEventListener("click",closeJournal);overlay.addEventListener("click",e=>{if(e.target===overlay)closeJournal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeJournal()});
-document.querySelectorAll(".stamp").forEach(stamp=>{stamp.addEventListener("pointermove",e=>{const r=stamp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stamp.style.transform=`translateY(-8px) rotate(${x*5+y*2}deg)`});stamp.addEventListener("pointerleave",()=>stamp.style.transform="")});
 function enableDragging(){
  const items=spread.querySelectorAll(".draggable");
  items.forEach(item=>{
@@ -34,3 +33,26 @@ function enableDragging(){
   item.addEventListener("pointerup",stop);item.addEventListener("pointercancel",stop);
  });
 }
+
+
+/* Stamps are little movable objects: drag to rearrange, click to open. */
+document.querySelectorAll(".stamp").forEach(stamp=>{
+ let downX=0,downY=0,baseX=0,baseY=0,moved=false,dragging=false;
+ stamp.addEventListener("pointerdown",e=>{
+  if(e.button!==0)return;
+  downX=e.clientX;downY=e.clientY;moved=false;dragging=true;
+  const m=new DOMMatrix(getComputedStyle(stamp).transform);
+  baseX=m.m41;baseY=m.m42;
+  stamp.setPointerCapture(e.pointerId);
+  stamp.style.zIndex="5";
+ });
+ stamp.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  const dx=e.clientX-downX,dy=e.clientY-downY;
+  if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+  if(moved)stamp.style.translate=(baseX+dx)+"px "+(baseY+dy)+"px";
+ });
+ const finish=()=>{dragging=false;stamp.style.zIndex="";if(moved){stamp.dataset.dragged="true";setTimeout(()=>delete stamp.dataset.dragged,80)}};
+ stamp.addEventListener("pointerup",finish);stamp.addEventListener("pointercancel",finish);
+ stamp.addEventListener("click",e=>{if(stamp.dataset.dragged==="true"){e.preventDefault();e.stopImmediatePropagation()}});
+});
