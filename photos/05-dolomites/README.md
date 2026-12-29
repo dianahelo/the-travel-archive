@@ -1,0 +1,1 @@
+Add your original photographs to this folder. The page looks for cover-01.jpg, cover-02.jpg and 01.jpg through 08.jpg. Keep original proportions; the journal displays full photographs without cropping.
