@@ -54,5 +54,5 @@ document.querySelectorAll(".stamp").forEach(stamp=>{
  });
  const finish=()=>{dragging=false;stamp.style.zIndex="";if(moved){stamp.dataset.dragged="true";setTimeout(()=>delete stamp.dataset.dragged,80)}};
  stamp.addEventListener("pointerup",finish);stamp.addEventListener("pointercancel",finish);
- stamp.addEventListener("click",e=>{if(stamp.dataset.dragged==="true"){e.preventDefault();e.stopImmediatePropagation()}});
+ stamp.addEventListener("click",e=>{if(stamp.dataset.dragged==="true"){e.preventDefault();e.stopImmediatePropagation()}},true);
 });
