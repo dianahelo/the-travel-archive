@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e3d3">
+  <title>The Travel Archive — Diana's journals</title>
+  <meta name="description" content="A collection of places, people and little moments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="The Travel Archive home">D<span>·</span>A <small>FIELD NOTES</small></a>
+    <nav><a href="#atlas">THE ATLAS</a><a href="#about">ABOUT THIS ARCHIVE</a></nav>
+    <span class="edition">VOL. 01 &nbsp; / &nbsp; 2025—26</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow">A PERSONAL COLLECTION OF ELSEWHERE</p>
+        <h1>The places<br>I've <em>kept.</em></h1>
+        <p class="dek">A little archive of faraway places, familiar faces, long walks, missed trains and moments I didn't want to forget.</p>
+        <a class="text-link" href="#atlas">EXPLORE THE ATLAS <span>↘</span></a>
+      </div>
+      <div class="intro-art" aria-label="A postcard collage of travel memories">
+        <div class="postcard postcard-back"><div class="postcard-photo photo-coast"></div><span class="postcard-caption">somewhere, in between</span></div>
+        <div class="postcard postcard-front"><div class="postcard-photo photo-mountain"></div><span class="postmark">POSTED<br>WITH LOVE</span><span class="hand-note">wish you<br>were here!</span></div>
+        <span class="paperclip">⌁</span><span class="tiny-star">✳</span>
+      </div>
+      <div class="side-note">COLLECTED MOMENTS<br>NOT PERFECT ITINERARIES</div>
+    </section>
+    <section class="atlas-section" id="atlas">
+      <div class="section-heading"><div><p class="eyebrow">01 / THE INDEX</p><h2>Open the atlas<span class="period">.</span></h2></div><p class="section-note">Pick a stamp.<br>There's a story on the other side.</p></div>
+      <div class="atlas-board">
+        <div class="atlas-topline"><span>COUNTRY INDEX</span><span>2 COUNTRIES · 5 JOURNALS</span></div>
+        <div class="stamp-grid">
+          <button class="stamp stamp-italy" data-open="italy" aria-label="Open Italy journal"><span class="stamp-art italy-art">✺</span><span class="stamp-country">ITALIA</span><span class="stamp-sub">POSTE ITALIANE · 2025</span><span class="stamp-value">€ 1,25</span><span class="stamp-cancel">VERONA<br>45°26'N</span></button>
+          <button class="stamp stamp-swiss" data-open="switzerland" aria-label="Open Switzerland journals"><span class="stamp-art swiss-art">✳</span><span class="stamp-country">SCHWEIZ</span><span class="stamp-sub">HELVETIA · 2025</span><span class="stamp-value">CHF 1.20</span><span class="stamp-cancel">ALPEN<br>46°48'N</span></button>
+          <div class="index-scribble">two countries,<br>many little worlds <span>♡</span></div>
+        </div>
+        <div class="atlas-bottom"><span>✳ &nbsp; EVERY PLACE LEAVES A TRACE</span><span>SCROLL TO WANDER ↓</span></div>
+      </div>
+    </section>
+    <section class="recent-section">
+      <div class="section-heading compact"><div><p class="eyebrow">02 / FROM THE SUITCASE</p><h2>Recently collected<span class="period">.</span></h2></div><span class="tiny-label">A FEW FAVOURITE FRAGMENTS</span></div>
+      <div class="memory-row">
+        <article class="memory-card tilt-left"><div class="memory-image image-verona"></div><span class="tape"></span><p class="memory-kicker">ITALY · EVERYDAY LIFE</p><h3>Somewhere called Verona</h3><p class="memory-date">SEPTEMBER 2025 — FEBRUARY 2026</p></article>
+        <article class="memory-card tilt-right"><div class="memory-image image-dolomites"></div><span class="photo-pin">✳</span><p class="memory-kicker">ITALY · OUT OF OFFICE</p><h3>A little higher up</h3><p class="memory-date">THE DOLOMITES</p></article>
+        <article class="memory-card tilt-left"><div class="memory-image image-rome"></div><span class="tape tape-orange"></span><p class="memory-kicker">ITALY · WITH ANTON</p><h3>Postcards from Roma</h3><p class="memory-date">ROME, ITALY</p></article>
+      </div>
+    </section>
+    <section class="about-section" id="about"><div class="about-stamp">KEEP<br>WANDERING<br>✳</div><div><p class="eyebrow">A NOTE FROM THE ARCHIVIST</p><h2>Not a travel guide.<br><em>A memory keeper.</em></h2></div><p class="about-copy">This is an ongoing collection of places I've been lucky enough to see, the people I saw them with, and the tiny details that made each trip mine. More pages are always being added.</p></section>
+  </main>
+  <footer><span>THE TRAVEL ARCHIVE</span><span>MADE OF PLACES & LITTLE MOMENTS</span><span>© DIANA · 2026</span></footer>
+  <div class="journal-overlay" id="journalOverlay" aria-hidden="true"><div class="journal-shell">
+    <button class="close-journal" id="closeJournal" aria-label="Close journal">× <span>CLOSE</span></button>
+    <div class="journal-header"><span class="eyebrow" id="journalEyebrow">COUNTRY JOURNAL</span><span class="journal-page-count">FIELD NOTES / 01</span></div>
+    <div class="journal-title-wrap"><h2 id="journalTitle">Italia</h2><p id="journalDescription"></p></div>
+    <div class="journal-tabs" id="journalTabs"></div><div class="journal-spread" id="journalSpread"></div>
+    <div class="journal-footer"><span>KEEP THIS PAGE OPEN A LITTLE LONGER</span><span>✳</span><span id="journalFooterCountry">THE TRAVEL ARCHIVE</span></div>
+  </div></div>
+  <script src="script.js"></script>
+</body>
+</html>
