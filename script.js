@@ -1,58 +1,6 @@
-const journals = {
- italy:{country:"ITALY",title:"Italia",description:"An exchange semester, spontaneous weekends and the places that started feeling like mine.",trips:[
- {name:"VERONA",date:"SEPTEMBER 2025 — FEBRUARY 2026",title:"A semester in Verona",note:"The everyday kind of magic. Familiar streets, little cafés, late walks and a city that slowly became part of my routine.",image:"https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=1200&q=88",caption:"a place that started feeling like home"},
- {name:"ROMA",date:"WITH ANTON",title:"Postcards from Roma",note:"A few days of getting lost on purpose, looking up at every corner and collecting little moments along the way.",image:"https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&q=88",caption:"all roads, all the little detours"},
- {name:"DOLOMITES",date:"ITALY · MOUNTAIN DAYS",title:"A little higher up",note:"Big mountains, tiny people, fresh air and the kind of views that make you forget to check your phone.",image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=88",caption:"somewhere between the clouds"}]},
- switzerland:{country:"SWITZERLAND",title:"Schweiz",description:"Two different trips, two different company lists, and one country worth remembering.",trips:[
- {name:"WITH FAMILY",date:"SWITZERLAND · WINTER 2025",title:"A family kind of escape",note:"Mountain views, little towns and the joy of getting to experience somewhere beautiful together.",image:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=88",caption:"together, somewhere in the Alps"},
- {name:"WITH FRIENDS",date:"SWITZERLAND · FRIENDS TRIP",title:"The days with no real plan",note:"Long conversations, shared snacks, winding paths and the best kind of travel: the one you get to share.",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&q=88",caption:"the best views come with good company"}]}
-};
-const overlay=document.getElementById("journalOverlay"),tabs=document.getElementById("journalTabs"),spread=document.getElementById("journalSpread");let activeJournal=null;
-function renderTrip(index){const trip=activeJournal.trips[index];[...tabs.children].forEach((b,i)=>b.classList.toggle("active",i===index));spread.innerHTML=`<span class="spread-index">TRAVEL NOTES / ${String(index+1).padStart(2,"0")}</span><div class="spread-photo draggable" tabindex="0" aria-label="Photograph, drag to rearrange"><img src="${trip.image}" alt="${trip.title}"><div class="memory-date" style="text-align:center;margin-top:12px">${trip.caption}</div></div><div class="spread-note draggable" tabindex="0"><small>${trip.name} &nbsp; / &nbsp; ${trip.date}</small><h3 style="font:36px/1.08 'Playfair Display',serif;margin:0">${trip.title}</h3><p>${trip.note}</p><span class="hand">wish you were here ♡</span></div><div class="scrap-ticket">ADMIT ONE<br><b>${trip.name}</b><br>GOOD FOR A MEMORY</div><div class="scrap-doodle">✳</div><div class="scrap-caption">keep this one.</div>`;enableDragging()}
-function openJournal(key){activeJournal=journals[key];document.getElementById("journalEyebrow").textContent=activeJournal.country+" / TRAVEL JOURNAL";document.getElementById("journalTitle").textContent=activeJournal.title;document.getElementById("journalDescription").textContent=activeJournal.description;document.getElementById("journalFooterCountry").textContent=activeJournal.country+" · THE TRAVEL ARCHIVE";tabs.innerHTML="";activeJournal.trips.forEach((trip,i)=>{const b=document.createElement("button");b.textContent=trip.name;b.addEventListener("click",()=>renderTrip(i));tabs.appendChild(b)});renderTrip(0);overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
-function closeJournal(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow=""}
-document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openJournal(b.dataset.open)));document.getElementById("closeJournal").addEventListener("click",closeJournal);overlay.addEventListener("click",e=>{if(e.target===overlay)closeJournal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeJournal()});
-function enableDragging(){
- const items=spread.querySelectorAll(".draggable");
- items.forEach(item=>{
-  let startX=0,startY=0,originX=0,originY=0,dragging=false;
-  item.addEventListener("pointerdown",e=>{
-   if(e.target.closest("button"))return;
-   dragging=true;item.setPointerCapture(e.pointerId);
-   startX=e.clientX;startY=e.clientY;
-   const t=getComputedStyle(item).transform;
-   const m=t!=="none"?new DOMMatrix(t):new DOMMatrix();
-   originX=m.m41;originY=m.m42;
-   item.classList.add("is-dragging");
-  });
-  item.addEventListener("pointermove",e=>{
-   if(!dragging)return;
-   item.style.translate=(originX+e.clientX-startX)+"px "+(originY+e.clientY-startY)+"px";
-  });
-  const stop=()=>{dragging=false;item.classList.remove("is-dragging")};
-  item.addEventListener("pointerup",stop);item.addEventListener("pointercancel",stop);
- });
-}
-
-
-/* Stamps are little movable objects: drag to rearrange, click to open. */
-document.querySelectorAll(".stamp").forEach(stamp=>{
- let downX=0,downY=0,baseX=0,baseY=0,moved=false,dragging=false;
- stamp.addEventListener("pointerdown",e=>{
-  if(e.button!==0)return;
-  downX=e.clientX;downY=e.clientY;moved=false;dragging=true;
-  const m=new DOMMatrix(getComputedStyle(stamp).transform);
-  baseX=m.m41;baseY=m.m42;
-  stamp.setPointerCapture(e.pointerId);
-  stamp.style.zIndex="5";
- });
- stamp.addEventListener("pointermove",e=>{
-  if(!dragging)return;
-  const dx=e.clientX-downX,dy=e.clientY-downY;
-  if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
-  if(moved)stamp.style.translate=(baseX+dx)+"px "+(baseY+dy)+"px";
- });
- const finish=()=>{dragging=false;stamp.style.zIndex="";if(moved){stamp.dataset.dragged="true";setTimeout(()=>delete stamp.dataset.dragged,80)}};
- stamp.addEventListener("pointerup",finish);stamp.addEventListener("pointercancel",finish);
- stamp.addEventListener("click",e=>{if(stamp.dataset.dragged==="true"){e.preventDefault();e.stopImmediatePropagation()}},true);
-});
+const trips=[{id:"verona",name:"VERONA",place:"ITALY · EXCHANGE SEMESTER",symbol:"✺",bg:"#c9d6b8",ink:"#344536",serial:"01",date:"SEP 2025 — FEB 2026"},{id:"swiss-family",name:"SWISS DAYS",place:"SWITZERLAND · FAMILY",symbol:"✧",bg:"#b9c9d8",ink:"#273d54",serial:"02",date:"WINTER 2025"},{id:"swiss-friends",name:"ALPINE CLUB",place:"SWITZERLAND · FRIENDS",symbol:"♧",bg:"#d7c6a6",ink:"#59452f",serial:"03",date:"WINTER 2025"},{id:"rome",name:"ROMA",place:"ITALY · WITH ANTON",symbol:"☼",bg:"#d9b6a0",ink:"#59372e",serial:"04",date:"2025"},{id:"dolomites",name:"DOLOMITES",place:"ITALY · THE MOUNTAINS",symbol:"♢",bg:"#b8c6b0",ink:"#354638",serial:"05",date:"2025"}];const shelf=document.getElementById("stampShelf"),overlay=document.getElementById("journalOverlay"),book=document.getElementById("journalBook");let tripIndex=0,spreadIndex=0,dragState=null;
+function buildStamps(){trips.forEach((t,i)=>{const b=document.createElement("button");b.className="stamp";b.style.setProperty("--rot",[-5,3,-2,4,-4][i]+"deg");b.style.setProperty("--stamp-bg",t.bg);b.style.setProperty("--stamp-ink",t.ink);b.innerHTML='<span class="stamp-serial">№ '+t.serial+'</span><span class="stamp-art"><span class="stamp-symbol">'+t.symbol+'</span></span><span class="stamp-cancel">COLLECTED · '+t.serial+'</span><span class="stamp-lines"><span class="stamp-name">'+t.name+'</span><span class="stamp-place">'+t.place+'</span></span>';b.addEventListener("click",()=>openJournal(i));makeDraggable(b,true);shelf.appendChild(b)})}
+function openJournal(i){tripIndex=i;spreadIndex=0;overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";renderJournal()}function closeJournal(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow=""}
+function renderJournal(){const t=trips[tripIndex];document.getElementById("journalCounter").textContent="JOURNAL "+String(tripIndex+1).padStart(2,"0")+" / 05 · "+t.name;document.querySelector(".page-date").textContent=t.date;document.querySelectorAll(".page-current").forEach(n=>n.textContent=String(spreadIndex+1).padStart(2,"0"));document.getElementById("spreadCount").textContent=String(spreadIndex+1).padStart(2,"0")+" / 03";document.querySelectorAll(".photo-slot").forEach((slot,i)=>{slot.style.display="block";slot.style.transform="rotate("+([-5,4,3,5,-4,2][(i+spreadIndex)%6])+"deg)";slot.querySelector(".slot-mark").textContent=String(spreadIndex*6+i+1).padStart(2,"0");slot.querySelector(".slot-image").style.background="linear-gradient(135deg,"+t.bg+",#e4e0d3 58%,"+t.ink+"55)"});book.style.transform="translate(0,0) rotate(0deg)"}
+function makeDraggable(el,stamp=false){let startX,startY,baseX,baseY,moved=false;el.addEventListener("pointerdown",e=>{if(e.button!==0)return;e.preventDefault();moved=false;startX=e.clientX;startY=e.clientY;const s=getComputedStyle(el),m=new DOMMatrix(s.transform==="none"?"matrix(1,0,0,1,0,0)":s.transform);baseX=m.m41;baseY=m.m42;el.setPointerCapture(e.pointerId);el.style.zIndex="20";dragState=el});el.addEventListener("pointermove",e=>{if(dragState!==el)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;if(moved)el.style.translate=(baseX+dx)+"px "+(baseY+dy)+"px"});const stop=()=>{if(dragState===el){dragState=null;el.style.zIndex="";if(moved){el.dataset.moved="1";setTimeout(()=>delete el.dataset.moved,120)}}};el.addEventListener("pointerup",stop);el.addEventListener("pointercancel",stop);if(stamp)el.addEventListener("click",e=>{if(el.dataset.moved){e.preventDefault();e.stopImmediatePropagation()}},true)}
+document.querySelectorAll(".photo-slot").forEach(s=>makeDraggable(s));document.getElementById("closeJournal").onclick=closeJournal;overlay.addEventListener("click",e=>{if(e.target===overlay)closeJournal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeJournal()});document.getElementById("prevTrip").onclick=()=>{tripIndex=(tripIndex+4)%5;spreadIndex=0;renderJournal()};document.getElementById("nextTrip").onclick=()=>{tripIndex=(tripIndex+1)%5;spreadIndex=0;renderJournal()};document.getElementById("prevPage").onclick=()=>{spreadIndex=(spreadIndex+2)%3;renderJournal()};document.getElementById("nextPage").onclick=()=>{spreadIndex=(spreadIndex+1)%3;renderJournal()};document.getElementById("shuffleLayout").onclick=()=>document.querySelectorAll(".photo-slot").forEach(s=>s.style.translate=(Math.random()*36-18)+"px "+(Math.random()*30-15)+"px");makeDraggable(book);buildStamps();
