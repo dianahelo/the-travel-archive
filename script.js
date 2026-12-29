@@ -8,8 +8,29 @@ const journals = {
  {name:"WITH FRIENDS",date:"SWITZERLAND · FRIENDS TRIP",title:"The days with no real plan",note:"Long conversations, shared snacks, winding paths and the best kind of travel: the one you get to share.",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&q=88",caption:"the best views come with good company"}]}
 };
 const overlay=document.getElementById("journalOverlay"),tabs=document.getElementById("journalTabs"),spread=document.getElementById("journalSpread");let activeJournal=null;
-function renderTrip(index){const trip=activeJournal.trips[index];[...tabs.children].forEach((b,i)=>b.classList.toggle("active",i===index));spread.innerHTML=`<div class="spread-photo"><img src="${trip.image}" alt="${trip.title}"><div class="memory-date" style="text-align:center;margin-top:12px">${trip.caption}</div></div><div class="spread-note"><small>${trip.name} &nbsp; / &nbsp; ${trip.date}</small><h3 style="font:36px/1.08 'Playfair Display',serif;margin:0">${trip.title}</h3><p>${trip.note}</p><span class="hand">wish you were here ♡</span></div>`}
+function renderTrip(index){const trip=activeJournal.trips[index];[...tabs.children].forEach((b,i)=>b.classList.toggle("active",i===index));spread.innerHTML=`<span class="spread-index">TRAVEL NOTES / ${String(index+1).padStart(2,"0")}</span><div class="spread-photo draggable" tabindex="0" aria-label="Photograph, drag to rearrange"><img src="${trip.image}" alt="${trip.title}"><div class="memory-date" style="text-align:center;margin-top:12px">${trip.caption}</div></div><div class="spread-note draggable" tabindex="0"><small>${trip.name} &nbsp; / &nbsp; ${trip.date}</small><h3 style="font:36px/1.08 'Playfair Display',serif;margin:0">${trip.title}</h3><p>${trip.note}</p><span class="hand">wish you were here ♡</span></div><div class="scrap-ticket">ADMIT ONE<br><b>${trip.name}</b><br>GOOD FOR A MEMORY</div><div class="scrap-doodle">✳</div><div class="scrap-caption">keep this one.</div>`;enableDragging()}
 function openJournal(key){activeJournal=journals[key];document.getElementById("journalEyebrow").textContent=activeJournal.country+" / TRAVEL JOURNAL";document.getElementById("journalTitle").textContent=activeJournal.title;document.getElementById("journalDescription").textContent=activeJournal.description;document.getElementById("journalFooterCountry").textContent=activeJournal.country+" · THE TRAVEL ARCHIVE";tabs.innerHTML="";activeJournal.trips.forEach((trip,i)=>{const b=document.createElement("button");b.textContent=trip.name;b.addEventListener("click",()=>renderTrip(i));tabs.appendChild(b)});renderTrip(0);overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
 function closeJournal(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow=""}
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openJournal(b.dataset.open)));document.getElementById("closeJournal").addEventListener("click",closeJournal);overlay.addEventListener("click",e=>{if(e.target===overlay)closeJournal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeJournal()});
 document.querySelectorAll(".stamp").forEach(stamp=>{stamp.addEventListener("pointermove",e=>{const r=stamp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stamp.style.transform=`translateY(-8px) rotate(${x*5+y*2}deg)`});stamp.addEventListener("pointerleave",()=>stamp.style.transform="")});
+function enableDragging(){
+ const items=spread.querySelectorAll(".draggable");
+ items.forEach(item=>{
+  let startX=0,startY=0,originX=0,originY=0,dragging=false;
+  item.addEventListener("pointerdown",e=>{
+   if(e.target.closest("button"))return;
+   dragging=true;item.setPointerCapture(e.pointerId);
+   startX=e.clientX;startY=e.clientY;
+   const t=getComputedStyle(item).transform;
+   const m=t!=="none"?new DOMMatrix(t):new DOMMatrix();
+   originX=m.m41;originY=m.m42;
+   item.classList.add("is-dragging");
+  });
+  item.addEventListener("pointermove",e=>{
+   if(!dragging)return;
+   item.style.translate=(originX+e.clientX-startX)+"px "+(originY+e.clientY-startY)+"px";
+  });
+  const stop=()=>{dragging=false;item.classList.remove("is-dragging")};
+  item.addEventListener("pointerup",stop);item.addEventListener("pointercancel",stop);
+ });
+}
