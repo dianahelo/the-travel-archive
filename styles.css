@@ -13,3 +13,46 @@
 .journal-tabs button{transition:background .2s,transform .2s}
 .journal-tabs button:hover{transform:translateY(-3px)}
 @media(max-width:760px){.journal-spread{min-height:690px}.spread-photo{max-width:100%}.scrap-ticket{right:8px;bottom:8px}.scrap-caption{bottom:8px;left:8px}.scrap-doodle{right:8%;top:45%}}
+
+
+/* FIELD JOURNAL / ADVENTURE SCRAPBOOK ART DIRECTION */
+:root{--paper:#e8e0cd;--paper2:#f8f1df;--ink:#24251f;--rust:#b85e3e;--moss:#66765d;--blue:#607a91}
+body{background:#e5decd;background-image:radial-gradient(#786d5920 .65px,transparent .65px),linear-gradient(115deg,#e9e2d4,#ddd4c1 55%,#e9e2d4);background-size:6px 6px,auto}
+.topbar{background:#e8e0cdcc}
+.intro{min-height:690px;padding-top:85px;padding-bottom:95px;background:linear-gradient(90deg,#e9e2d4 0%,#e9e2d4ed 50%,#e9e2d400 100%)}
+.intro:after{content:"";position:absolute;right:0;top:0;width:46%;height:100%;z-index:0;background:linear-gradient(#283b3540,#283b3540),url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&q=85") center/cover;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)}
+.intro-copy{position:relative;z-index:2}
+.intro h1{font-size:clamp(72px,9vw,124px);text-shadow:1px 1px #f8f1df}
+.intro-art{z-index:2;transform:rotate(-2deg)}
+.postcard{border:1px solid #c8bda6;box-shadow:3px 8px 0 #796b5222,0 20px 35px #29251f35}
+.postcard-front{transform:rotate(7deg)}
+.postcard-back{transform:rotate(-9deg)}
+.hand-note{background:#e9d985;padding:15px 20px;box-shadow:0 8px 18px #342b2130}
+.atlas-section{background:#d5cbb7}
+.atlas-board{background-color:#d8cbb0;background-image:linear-gradient(90deg,#8e78501a 1px,transparent 1px),linear-gradient(#8e78501a 1px,transparent 1px),url("https://www.transparenttextures.com/patterns/paper-fibers.png");background-size:34px 34px,34px 34px,auto;border:1px solid #b5a78d;box-shadow:0 8px 0 #9b8b7133,0 18px 40px #332a1c20}
+.stamp-grid{min-height:390px;gap:120px}
+.stamp{touch-action:none;user-select:none;cursor:grab;filter:drop-shadow(3px 8px 4px #3e342b35);transition:filter .2s;will-change:transform}
+.stamp:active{cursor:grabbing}
+.stamp:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#66583a08 4px)}
+.stamp-italy{background:#f0e6c9}
+.stamp-swiss{background:#e6e1d2}
+.stamp:hover{filter:drop-shadow(7px 15px 8px #3e342b45)}
+.stamp-art{border-radius:0;border:1px solid #9e9278;outline:1px dashed #9e9278;outline-offset:5px}
+.italy-art{background:linear-gradient(145deg,#d9dfc7,#f2e7c8)}
+.swiss-art{background:linear-gradient(145deg,#d8e0df,#f0e4d5)}
+.index-scribble{background:#f0e4a9;padding:15px 18px;box-shadow:0 5px 12px #51432b25}
+.recent-section{background:#e9e2d4}
+.memory-card{border:1px solid #d5cbb7;box-shadow:4px 7px 0 #77674a20,0 12px 22px #3c302025}
+.memory-image{filter:saturate(.72) contrast(1.04)}
+.memory-card:after{content:"";position:absolute;inset:7px 7px auto;height:250px;border:1px solid #fff8;pointer-events:none}
+.about-section{background:#d4c9b5 url("https://www.transparenttextures.com/patterns/paper-fibers.png");border:1px solid #b9ad97;box-shadow:7px 8px 0 #8c7b6025}
+.about-stamp{background:#efe4c8}
+.journal-overlay{background:#17221fdf;backdrop-filter:blur(4px)}
+.journal-shell{background:#e9e1ce url("https://www.transparenttextures.com/patterns/paper-fibers.png");border:1px solid #b5a78d;box-shadow:0 28px 90px #0008}
+.journal-title-wrap h2{letter-spacing:-3px}
+.journal-spread{background-color:#c9c0ad;background-image:linear-gradient(90deg,#ffffff18 1px,transparent 1px),linear-gradient(#ffffff18 1px,transparent 1px);background-size:28px 28px;box-shadow:inset 0 0 35px #54462d22}
+.spread-photo{border:1px solid #d6cbb6;box-shadow:5px 8px 0 #6e5d4525,0 12px 25px #382e2035}
+.spread-note{background:#f2e8b8;box-shadow:4px 7px 0 #6e5d4520,0 10px 20px #382e2025;padding:28px}
+.scrap-ticket{background:#d9e0d2;border:1px dashed #78846e;box-shadow:3px 5px 10px #342b2120}
+.scrap-caption{background:#f2e8b8;padding:9px 15px}
+@media(max-width:760px){.intro:after{width:100%;opacity:.22;clip-path:none}.stamp-grid{gap:25px;min-height:330px}.stamp{width:145px;height:205px}.index-scribble{right:1%;bottom:8px}.journal-spread{background-size:20px 20px}}
