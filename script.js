@@ -21,6 +21,11 @@
   var ext=['jpg','jpeg','png','webp','JPG'],n=0;
   (function next(){if(n>=ext.length)return;var i=new Image(),u=base+'.'+ext[n++];i.onload=function(){fill(slot,u)};i.onerror=next;i.src=u})();
  }
+ var atlas=document.querySelector('.atlas');
+ if(atlas){
+  var sh=document.querySelector('[data-shuffle]');
+  sh.onclick=function(){atlas.querySelectorAll('.stamp').forEach(function(s){s.style.setProperty('--x',(Math.random()*90-45)+'px');s.style.setProperty('--y',(Math.random()*70-35)+'px');s.style.setProperty('--r',(Math.random()*24-12)+'deg')})};
+ }
  document.querySelectorAll('.view').forEach(function(v){
   v.querySelectorAll('.movable').forEach(movable);
   var slots=[].slice.call(v.querySelectorAll('[data-photo]'));
